@@ -1,0 +1,345 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Christmas Tree</title>
+<meta name="claude:search" content="An animated Christmas-themed slide presentation about the Christmas tree: description, history, meaning, fun facts and a personal connection. Slides move sideways with arrow keys or buttons, with falling snow, twinkling lights and a glowing tree. Dark pine-green and gold festive design.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: full-screen horizontal slide deck, snow canvas behind, light garland on top, controls docked at the bottom. Dark pine night with gold light. */
+:root{
+  --bg:#06130e; --bg2:#0e2c20; --fg:#eef3ea; --muted:#a9bfb2;
+  --gold:#ecc66b; --berry:#e0525f; --ice:#bfe6f7; --pine:#2f8f63;
+  --line:rgba(236,198,107,.28); --glass:rgba(255,255,255,.05);
+  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --body:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:300;overflow:hidden;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.bg{position:fixed;inset:0;background:
+  radial-gradient(900px 600px at 78% 30%,rgba(47,143,99,.28),transparent 60%),
+  radial-gradient(700px 500px at 10% 90%,rgba(224,82,95,.14),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 70%);z-index:0}
+.bokeh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;opacity:.35;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0) scale(1);opacity:.15}to{transform:translateY(-30px) scale(1.2);opacity:.45}}
+#snow{position:fixed;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+#wire{position:fixed;left:0;right:0;top:0;height:56px;z-index:4;pointer-events:none;width:100%}
+.bulb{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+#deck{position:relative;z-index:2;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;overflow-y:auto;display:flex;align-items:center;
+  padding-block:72px 96px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.wrap{width:100%;max-width:1120px;margin:0 auto;min-width:0}
+.eyebrow{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.eyebrow b{font-family:var(--display);font-weight:600;font-size:1.5rem;letter-spacing:.05em}
+.eyebrow::after{content:"";height:1px;width:64px;background:var(--line)}
+h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;line-height:1.02}
+h1{font-size:clamp(3rem,8vw,6.6rem);font-style:italic}
+h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:clamp(2.6rem,6.5vw,5.6rem)}
+.slide:not(:first-child):not(:nth-child(5)) .wrap{text-align:center}
+.slide:not(:first-child):not(:nth-child(5)) .eyebrow{justify-content:center}
+.slide:not(:first-child):not(:nth-child(5)) .eyebrow::after{display:none}
+.lead{font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.6;color:var(--muted);max-width:56ch;margin:20px 0 0}
+.glow{text-shadow:0 0 28px rgba(236,198,107,.35)}
+
+/* reveal when slide becomes active */
+.slide.active .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* slide 1 */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.tree{width:100%;max-width:540px;justify-self:center;overflow:visible}
+.tree .l{animation:shine 1.8s ease-in-out infinite}
+@keyframes shine{0%,100%{opacity:1}50%{opacity:.25}}
+.tree .halo{animation:shine 1.8s ease-in-out infinite}
+.star{transform-origin:150px 40px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.start{margin-top:32px;display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:.85rem;letter-spacing:.24em;text-transform:uppercase}
+.start span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+
+/* host */
+.host{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:36px}
+.name{font-family:var(--display);font-style:italic;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--gold);border-bottom:1px dashed var(--line);padding:2px 10px;outline:none;min-width:9ch}
+.name:focus{border-bottom-color:var(--gold);background:var(--glass)}
+.hint{font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+
+/* description */
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:40px}
+.chip{padding:22px 18px;border:1px solid var(--line);border-radius:14px;background:var(--glass);backdrop-filter:blur(6px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.chip:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 12px 36px rgba(236,198,107,.12)}
+.chip svg{width:40px;height:40px;display:block;margin-bottom:14px}
+.chip h3{margin:0 0 6px;font-family:var(--display);font-size:1.5rem;font-weight:600}
+.chip p{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted)}
+
+/* timeline */
+.tl{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;position:relative}
+.tl li{padding:34px 16px 0 0;position:relative;min-width:0}
+.tl li::before{content:"";position:absolute;top:8px;left:0;right:0;height:1px;background:var(--line)}
+.tl li::after{content:"";position:absolute;top:2px;left:0;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.tl time{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--gold);display:block}
+.tl p{margin:6px 0 0;font-size:.95rem;line-height:1.5;color:var(--muted)}
+
+/* meaning */
+.core{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.25;margin:14px 0 0;max-width:30ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:36px}
+.card{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--glass);min-width:0}
+.card small{display:block;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.card h3{margin:0 0 12px;font-family:var(--display);font-size:1.7rem;font-weight:600;line-height:1.1}
+.card p{margin:0;line-height:1.55;color:var(--muted)}
+.map{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.map li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;line-height:1.35}
+.map b{font-weight:500;color:var(--fg)}
+.map i{font-style:normal;color:var(--gold)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:40px}
+.fact{padding:26px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(236,198,107,.09),rgba(255,255,255,.02));min-width:0}
+.fact b{font-family:var(--display);font-size:3rem;font-weight:600;color:var(--gold);line-height:1;display:block;margin-bottom:10px}
+.fact p{margin:0;line-height:1.5;color:var(--muted)}
+
+/* personal */
+.quote{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.3;margin:24px 0 0;max-width:26ch;outline:none;border-left:2px solid var(--gold);padding-left:22px}
+.quote:focus{background:var(--glass)}
+
+/* end */
+.end{text-align:center}
+.end h1{font-size:clamp(3.2rem,10vw,8rem)}
+.end .lead{margin-inline:auto}
+.gifts{display:flex;justify-content:center;gap:16px;margin-top:34px}
+
+/* controls */
+.ctrl{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(0deg,rgba(6,19,14,.92),transparent)}
+.btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(6,19,14,.6);color:var(--gold);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.btn:hover{background:rgba(236,198,107,.16);transform:scale(1.06)}
+.btn:focus-visible,.dot:focus-visible,.name:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.mid{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.dots{display:flex;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);background:transparent;padding:0;cursor:pointer;transition:all .3s}
+.dot[aria-current="true"]{background:var(--gold);box-shadow:0 0 10px var(--gold);transform:scale(1.25)}
+.count{font-size:.72rem;letter-spacing:.22em;color:var(--muted)}
+.right{display:flex;gap:10px}
+.bar{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--berry),var(--gold));z-index:7;transition:width .5s}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .tree{max-width:240px;order:-1}
+  .slide{align-items:flex-start;padding-block:64px 100px}
+  .eyebrow::after{display:none}
+  .btn{width:42px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<div class="bg"></div>
+<div class="bokeh" id="bokeh" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg id="wire" aria-hidden="true"></svg>
+<div class="bar" id="bar"></div>
+
+<main id="deck" tabindex="-1" aria-label="Presentation: The Christmas Tree">
+
+  <section class="slide active" aria-label="Title">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow rise" style="--i:0">Christmas symbol presentation</p>
+        <h1 class="rise glow" style="--i:1">The <em>Christmas</em> Tree</h1>
+      </div>
+      <svg class="tree rise" style="--i:2" id="tree" viewBox="0 0 300 410" role="img" aria-label="A glowing Christmas tree with twinkling lights"></svg>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Introduction">
+    <div class="wrap">
+      <p class="eyebrow rise" style="--i:0"><b>01</b> Introduction</p>
+      <h2 class="rise" style="--i:1">Introduction – <em>Christmas Host</em></h2>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Description">
+    <div class="wrap">
+      <p class="eyebrow rise" style="--i:0"><b>02</b> Description</p>
+      <h2 class="rise" style="--i:1"><em>Description</em></h2>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="History">
+    <div class="wrap">
+      <p class="eyebrow rise" style="--i:0"><b>03</b> History or origin</p>
+      <h2 class="rise" style="--i:1">History or <em>origin</em></h2>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Meaning">
+    <div class="wrap">
+      <p class="eyebrow rise" style="--i:0"><b>04</b> Meaning</p>
+      <h2 class="rise" style="--i:1">Core <em>meaning</em></h2>
+      <p class="core rise" style="--i:2">Symbolizes everlasting life, hope, and renewal.</p>
+      <div class="cols">
+        <div class="card rise" style="--i:3"><small>Winter solstice</small><h3>Pre-Christian roots</h3><p>Symbol of resilience and protection.</p></div>
+        <div class="card rise" style="--i:4"><small>16th-century Germany</small><h3>Christian symbolism</h3>
+          <ul class="map">
+            <li><b>Evergreen</b><i>➜</i>Eternal life</li>
+            <li><b>Triangular shape</b><i>➜</i>Holy Trinity</li>
+            <li><b>The lights</b><i>➜</i>Christ</li>
+            <li><b>Star</b><i>➜</i>Star of Bethlehem</li>
+          </ul></div>
+        <div class="card rise" style="--i:5"><small>Today</small><h3>Modern meaning</h3><p>Family and togetherness.<br>Generosity and joy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Fun facts">
+    <div class="wrap">
+      <p class="eyebrow rise" style="--i:0"><b>05</b> Fun facts</p>
+      <h2 class="rise" style="--i:1">Fun <em>facts</em></h2>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Personal connection">
+    <div class="wrap">
+      <p class="eyebrow rise" style="--i:0"><b>06</b> Personal connection</p>
+      <h2 class="rise" style="--i:1">Personal <em>connection</em></h2>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Closing">
+    <div class="wrap end">
+      <h1 class="rise glow" style="--i:0">Merry <em>Christmas!</em></h1>
+    </div>
+  </section>
+</main>
+
+<nav class="ctrl" aria-label="Slide controls">
+  <button class="btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="mid"><div class="dots" id="dots"></div><div class="count" id="count">1 / 8</div></div>
+  <div class="right">
+    <button class="btn" id="fs" aria-label="Toggle full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="btn" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg', rnd=Math.random;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+  /* ---------- tree ---------- */
+  var t=document.getElementById('tree');
+  var defs=el('defs',{},t);
+  ['#ecc66b','#e0525f','#bfe6f7','#ffffff'].forEach(function(c,i){var rg=el('radialGradient',{id:'h'+i},defs);el('stop',{offset:0,'stop-color':c,'stop-opacity':.9},rg);el('stop',{offset:1,'stop-color':c,'stop-opacity':0},rg)});
+  var aura=el('radialGradient',{id:'aura'},defs);el('stop',{offset:0,'stop-color':'#ecc66b','stop-opacity':.28},aura);el('stop',{offset:1,'stop-color':'#ecc66b','stop-opacity':0},aura);
+  el('ellipse',{cx:150,cy:210,rx:190,ry:230,fill:'url(#aura)'},t);
+  var g=el('linearGradient',{id:'gr',x1:0,y1:0,x2:0,y2:1},defs);
+  el('stop',{offset:'0','stop-color':'#3aa874'},g);el('stop',{offset:'1','stop-color':'#145238'},g);
+  el('ellipse',{cx:150,cy:392,rx:120,ry:10,fill:'rgba(255,255,255,.08)'},t);
+  el('rect',{x:132,y:340,width:36,height:42,fill:'#6b4426',rx:3},t);
+  var tiers=[[[150,52],[62,168],[238,168]],[[150,108],[42,252],[258,252]],[[150,176],[22,346],[278,346]]];
+  tiers.forEach(function(p){el('polygon',{points:p.map(function(q){return q.join(',')}).join(' '),fill:'url(#gr)',stroke:'rgba(255,255,255,.08)'},t)});
+  var cols=['#ecc66b','#e0525f','#bfe6f7','#ffffff'];
+  tiers.forEach(function(p,ti){
+    var n=[16,24,34][ti];
+    for(var i=0;i<n;i++){
+      var a=rnd(),b=rnd();if(a+b>1){a=1-a;b=1-b}
+      a=.08+a*.84;b=.08+b*.84*(1-a);
+      var x=p[0][0]+a*(p[1][0]-p[0][0])+b*(p[2][0]-p[0][0]);
+      var y=p[0][1]+a*(p[1][1]-p[0][1])+b*(p[2][1]-p[0][1]);
+      var c=cols[Math.floor(rnd()*cols.length)];
+      var big=rnd()>.7;
+      var d=el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:big?6:3.2,fill:c,'class':big?'':'l'},t);
+      if(!big){var dl=(rnd()*1.8).toFixed(2)+'s';d.style.animationDelay=dl;
+        var h=el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:13,fill:'url(#h'+cols.indexOf(c)%4+')','class':'halo'},t);h.style.animationDelay=dl}
+    }
+  });
+  el('path',{d:'M100 112 Q150 132 200 112 M70 208 Q150 238 230 208 M44 300 Q150 340 256 300',stroke:'#ecc66b','stroke-width':2.2,fill:'none',opacity:.8},t);
+  var s=el('g',{'class':'star'},t);
+  el('polygon',{points:'150,14 158,34 180,34 162,47 169,68 150,55 131,68 138,47 120,34 142,34',fill:'#ecc66b'},s);
+
+  /* ---------- light garland ---------- */
+  var wire=document.getElementById('wire');
+  function drawWire(){
+    wire.innerHTML='';
+    var w=window.innerWidth,step=40,n=Math.ceil(w/step)+1;
+    var d='M-10 6';
+    for(var i=0;i<n;i++){var x=i*step;d+=' Q'+(x+step/2)+' 34 '+(x+step)+' 6'}
+    el('path',{d:d,stroke:'rgba(236,198,107,.45)','stroke-width':1.2,fill:'none'},wire);
+    var cs=['#ecc66b','#e0525f','#bfe6f7','#6ee7a8'],wd=el('defs',{},wire);
+    cs.forEach(function(c,i){var g=el('radialGradient',{id:'w'+i},wd);el('stop',{offset:0,'stop-color':c},g);el('stop',{offset:1,'stop-color':c,'stop-opacity':0},g)});
+    for(var j=0;j<n;j++){
+      var cx=j*step+step/2,cy=20;
+      var b=el('circle',{cx:cx,cy:cy,r:4.5,fill:cs[j%4],'class':'bulb'},wire);
+      b.style.animationDelay=(j%4)*.5+'s';el('circle',{cx:cx,cy:cy,r:11,fill:'url(#w'+(j%4)+')',opacity:.5},wire);
+    }
+  }
+  drawWire();window.addEventListener('resize',drawWire);
+
+  /* ---------- bokeh ---------- */
+  var bk=document.getElementById('bokeh'),bc=['#ecc66b','#e0525f','#6ee7a8','#bfe6f7'];
+  for(var i=0;i<14;i++){
+    var o=document.createElement('i'),sz=30+rnd()*90;
+    o.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(rnd()*100)+'%;top:'+(rnd()*100)+'%;background:radial-gradient(circle,'+bc[i%4]+' 0%,transparent 68%);animation-delay:'+(-rnd()*14)+'s;animation-duration:'+(10+rnd()*10)+'s';
+    bk.appendChild(o);
+  }
+
+  /* ---------- snow ---------- */
+  var cv=document.getElementById('snow'),cx=cv.getContext('2d'),W,H,fl=[];
+  function size(){var r=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+  size();window.addEventListener('resize',size);
+  var N=Math.min(260,Math.floor(innerWidth/5));
+  for(var k=0;k<N;k++)fl.push({x:rnd()*W,y:rnd()*H,r:1.2+rnd()*3.4,v:.6+rnd()*1.4,s:rnd()*6.28,w:.3+rnd()});
+  (function loop(){
+    cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
+    for(var k=0;k<fl.length;k++){
+      var f=fl[k];f.y+=f.v;f.s+=.012;f.x+=Math.sin(f.s)*f.w;
+      if(f.y>H+5){f.y=-5;f.x=rnd()*W}
+      cx.globalAlpha=Math.min(1,.5+f.r/5);cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  /* ---------- deck ---------- */
+  var deck=document.getElementById('deck'),slides=[].slice.call(deck.querySelectorAll('.slide')),
+      dots=document.getElementById('dots'),count=document.getElementById('count'),bar=document.getElementById('bar'),cur=0;
+  slides.forEach(function(sl,i){
+    var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to slide '+(i+1)+': '+sl.getAttribute('aria-label'));
+    d.onclick=function(){go(i)};dots.appendChild(d);
+  });
+  function paint(i){
+    cur=i;
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    [].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+    count.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+  }
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:calm?'auto':'smooth'});paint(i)}
+  deck.addEventListener('scroll',function(){var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur)paint(i)},{passive:true});
+  window.addEventListener('resize',function(){deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'})});
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.getElementById('next').onclick=function(){go(cur+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.target&&e.target.isContentEditable)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F')fs();
+  });
+  function fs(){try{if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen().catch(function(){})}}catch(e){}}
+  document.getElementById('fs').onclick=fs;
+  paint(0);deck.focus({preventScroll:true});
+})();
+</script>
+
+</body></html>
